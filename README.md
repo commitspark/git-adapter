@@ -37,7 +37,8 @@ The following conventions should be applied in adapter implementations:
   ID, so that callers can report them as invalid repository data. Adapters may return entries in any order; sorting is
   the responsibility of callers.
 * **Entry hashes**: The hash returned for an entry should be the Git blob hash of the entry file. Any other hash
-  is acceptable as long as equal hashes imply equal file content.
+  is acceptable as long as hashes are equal exactly if the file content is equal, so that callers can cache content
+  per hash and detect changed entries by comparing hashes.
 * **Commit precondition**: `createCommit()` must only move the branch to the new commit if the branch still points
   to `parentSha` of the commit draft, and must otherwise throw a `GitAdapterError` with code `CONFLICT`, so that
   callers never write a change onto a state other than the one they validated it against. Adapters should perform
