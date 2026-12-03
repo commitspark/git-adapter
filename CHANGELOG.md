@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add optional `author` to `CommitDraft`, so that adapters can record the person who made a change as commit author,
+  e.g. a user of an editing application who has no access to the repository at the Git provider; adapters that cannot or
+  do not set the author append a trailer to the body instead
+
 ## [2.0.0-beta.9] - 2026-12-02
 
 ### Changed

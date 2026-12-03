@@ -47,6 +47,14 @@ The following conventions should be applied in adapter implementations:
 * **Commit message**: `message` of a commit draft is a single line, and the optional `body` holds further details.
   Adapters should pass both separately to APIs that support it and otherwise separate them with a blank line in the
   Git commit message.
+* **Commit author**: If `author` of a commit draft is set, `createCommit()` must record it as the author of the commit
+  and keep the identity the adapter commits with as the committer, so that the person who made a change is recorded even
+  if they have no access to the repository at the Git provider. Adapters must document how they record the author.
+    * **Author fallback**: Adapters whose commit API cannot set the author, or that do not set it, must instead append a
+      trailer suitable for their Git provider, with the name and email address of `author`, as the last paragraph of the
+      body, separated by a blank line. If `body` is not set, the trailer forms the body.
+    * **Author format**: Callers must pass a name and an email address that are not empty and contain neither `<`, `>`
+      nor line breaks; adapters are not required to validate them.
 * **Schema**: If `schema` of a commit draft is set, `createCommit()` must write it to the schema file in the same
   commit as the entry drafts, so that schema and entries can be changed together, e.g. to rename a field.
 * **Errors**: Adapters should throw a `GitAdapterError` with one of the predefined `ErrorCode` values, in particular:
