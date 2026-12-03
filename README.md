@@ -49,12 +49,13 @@ The following conventions should be applied in adapter implementations:
   Git commit message.
 * **Commit author**: If `author` of a commit draft is set, `createCommit()` must record it as the author of the commit
   and keep the identity the adapter commits with as the committer, so that the person who made a change is recorded
-  even if they have no access to the repository at the Git provider. Adapters whose commit API cannot set the author,
-  or that do not set it, must document this and instead append the trailer `Co-authored-by: name <email>` with name and
-  email address of `author` to the body as its last paragraph, separated by a blank line, e.g.
-  `Co-authored-by: Jane Doe <jane@example.com>`. If `body` is not set, the trailer forms the body. Callers must pass a
-  name and an email address that are not empty and contain neither `<`, `>` nor line breaks; adapters are not required
-  to validate them.
+  even if they have no access to the repository at the Git provider.
+    * **Author fallback**: Adapters whose commit API cannot set the author, or that do not set it, must document this
+      and instead append a `Co-authored-by` trailer with the name and email address of `author` as the last
+      paragraph of the body, separated by a blank line, e.g. `Co-authored-by: Jane Doe <jane@example.com>`. If
+      `body` is not set, the trailer forms the body.
+    * **Author format**: Callers must pass a name and an email address that are not empty and contain neither `<`,
+      `>` nor line breaks; adapters are not required to validate them.
 * **Schema**: If `schema` of a commit draft is set, `createCommit()` must write it to the schema file in the same
   commit as the entry drafts, so that schema and entries can be changed together, e.g. to rename a field.
 * **Errors**: Adapters should throw a `GitAdapterError` with one of the predefined `ErrorCode` values, in particular:
