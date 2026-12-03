@@ -51,9 +51,8 @@ The following conventions should be applied in adapter implementations:
   and keep the identity the adapter commits with as the committer, so that the person who made a change is recorded even
   if they have no access to the repository at the Git provider. Adapters must document how they record the author.
     * **Author fallback**: Adapters whose commit API cannot set the author, or that do not set it, must instead append a
-      trailer with the name and email address of `author` that is suitable for their Git provider, e.g. one that the Git
-      provider displays, as the last paragraph of the body, separated by a blank line. If `body` is not set, the trailer
-      forms the body.
+      trailer suitable for their Git provider, with the name and email address of `author`, as the last paragraph of the
+      body, separated by a blank line. If `body` is not set, the trailer forms the body.
     * **Author format**: Callers must pass a name and an email address that are not empty and contain neither `<`, `>`
       nor line breaks; adapters are not required to validate them.
 * **Schema**: If `schema` of a commit draft is set, `createCommit()` must write it to the schema file in the same

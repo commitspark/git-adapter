@@ -26,12 +26,12 @@ export interface CommitDraft {
   /**
    * Optional person who made the change, e.g. a user of an editing application who has no access to the repository at
    * the Git provider. If not set, the identity the adapter commits with is the author. If set, adapters must record
-   * this person as the author of the commit and keep the identity they commit with as the committer, and document how
-   * they record the author. Adapters whose commit API cannot set the author, or that do not set it, must instead append
-   * a trailer with the name and email address of this person that is suitable for their Git provider as the last
-   * paragraph of the body, separated by a blank line. If `body` is not set, the trailer forms the body. Callers must
-   * pass a name and an email address that are not empty and contain neither `<`, `>` nor line breaks; adapters are not
-   * required to validate them.
+   * this person as the author of the commit and keep the identity they commit with as the committer. Adapters must
+   * document how they record the author. Adapters whose commit API cannot set the author, or that do not set it, must
+   * instead append a trailer suitable for their Git provider, with the name and email address of this person, as the
+   * last paragraph of the body, separated by a blank line. If `body` is not set, the trailer forms the body. Callers
+   * must pass a name and an email address that are not empty and contain neither `<`, `>` nor line breaks; adapters are
+   * not required to validate them.
    */
   author?: CommitAuthor
   /**
