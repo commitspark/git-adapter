@@ -1,3 +1,4 @@
+import { CommitAuthor } from './commit-author.ts'
 import { EntryDraft } from './entry-draft.ts'
 
 export interface CommitDraft {
@@ -22,6 +23,14 @@ export interface CommitDraft {
    * blank line.
    */
   body?: string
+  /**
+   * Optional person who made the change, e.g. a user of an editing application who has no access to the repository
+   * at the Git provider. Adapters must record this person as author of the commit, while the identity the adapter
+   * commits with stays the committer. If the Git provider cannot set the author, adapters must instead append a
+   * `Co-authored-by` trailer for this person to the body, using `appendCoAuthorTrailer()`. Adapters must reject an
+   * invalid author, using `validateCommitAuthor()`. If not set, the identity the adapter commits with is the author.
+   */
+  author?: CommitAuthor
   /**
    * Schema to write to the schema file in the same commit as the entries. The schema file is left unchanged if not set.
    */

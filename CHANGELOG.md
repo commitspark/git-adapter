@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add optional `author` to `CommitDraft`, so that commits can record the person who made a change, e.g. a user of an
+  editing application without access to the repository; adapters whose Git provider cannot set the author add a
+  `Co-authored-by` trailer instead
+- Add functions `validateCommitAuthor()` and `appendCoAuthorTrailer()`, so that all adapters apply the same rules and
+  trailer format
+
 ## [2.0.0-beta.9] - 2026-12-02
 
 ### Changed
