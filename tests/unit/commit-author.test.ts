@@ -33,6 +33,8 @@ describe('validateCommitAuthor', () => {
   it.each([
     ['missing name', { email: 'jane@example.com' }],
     ['non-string email', { name: 'Jane', email: 42 }],
+    ['null instead of an object', null],
+    ['a string instead of an object', 'Jane <jane@example.com>'],
   ])(
     'should reject an author with %s passed without type checking',
     (_description, author) => {
@@ -54,6 +56,17 @@ describe('appendCoAuthorTrailer', () => {
   ])('should return only the trailer for %s', (_description, body) => {
     expect(appendCoAuthorTrailer(body, author)).toBe(
       'Co-authored-by: Jane Doe <jane@example.com>',
+    )
+  })
+
+  it('should add the trailer as separate paragraph after trailers at the end of the body', () => {
+    expect(
+      appendCoAuthorTrailer(
+        'Details\n\nSigned-off-by: X <x@example.com>',
+        author,
+      ),
+    ).toBe(
+      'Details\n\nSigned-off-by: X <x@example.com>\n\nCo-authored-by: Jane Doe <jane@example.com>',
     )
   })
 
