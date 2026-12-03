@@ -25,12 +25,13 @@ export interface CommitDraft {
   body?: string
   /**
    * Optional person who made the change, e.g. a user of an editing application who has no access to the repository
-   * at the Git provider. Adapters must record this person as author of the commit, while the identity the adapter
-   * commits with stays the committer. Adapters whose commit API cannot set the author, or that do not set it for a
-   * documented reason, must instead append the trailer `Co-authored-by: <name> <<email>>` to the body as its last
-   * paragraph, separated by a blank line. Callers must pass a name and an email address that fit Git's single-line
-   * `name <email>` format, i.e. that are not empty and contain neither `<`, `>` nor line breaks. If not set, the
-   * identity the adapter commits with is the author.
+   * at the Git provider. If not set, the identity the adapter commits with is the author. If set, adapters must record
+   * this person as the author of the commit and keep the identity they commit with as the committer. Adapters whose
+   * commit API cannot set the author, or that do not set it, must document this and instead append the trailer
+   * `Co-authored-by: name <email>` with name and email address of this person to the body as its last paragraph,
+   * separated by a blank line, e.g. `Co-authored-by: Jane Doe <jane@example.com>`. If `body` is not set, the trailer
+   * forms the body. Callers must pass a name and an email address that are not empty and contain neither `<`, `>` nor
+   * line breaks; adapters are not required to validate them.
    */
   author?: CommitAuthor
   /**

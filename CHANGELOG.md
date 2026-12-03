@@ -9,9 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add optional `author` to `CommitDraft`, so that commits can record the person who made a change, e.g. a user of an
-  editing application without access to the repository; adapters that cannot or do not set the author add a
-  `Co-authored-by` trailer instead
+- Add optional `author` to `CommitDraft`, so that adapters can record the person who made a change as commit author,
+  e.g. a user of an editing application who has no access to the repository at the Git provider; adapters that cannot
+  or do not set the author append a `Co-authored-by` trailer to the body instead
 
 ## [2.0.0-beta.9] - 2026-12-02
 
