@@ -1,7 +1,6 @@
 export * from './git-adapter.ts'
 export * from './errors.ts'
 export { isHiddenPath, validateEntryId } from './entry-id.ts'
-export { appendCoAuthorTrailer, validateCommitAuthor } from './commit-author.ts'
 export { Commit } from './model/commit.ts'
 export { CommitAuthor } from './model/commit-author.ts'
 export { CommitDraft } from './model/commit-draft.ts'

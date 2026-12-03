@@ -50,8 +50,9 @@ The following conventions should be applied in adapter implementations:
 * **Commit author**: If `author` of a commit draft is set, `createCommit()` must record it as author of the commit and
   keep the identity the adapter commits with as committer, so that the person who made a change is recorded even if
   they have no access to the repository. Adapters whose commit API cannot set the author, or that do not set it for a
-  documented reason, must append a `Co-authored-by` trailer to the body instead, using `appendCoAuthorTrailer()`, and
-  document this. Adapters must reject an invalid author with `validateCommitAuthor()` before writing anything.
+  documented reason, must instead append the trailer `Co-authored-by: <name> <<email>>` to the body as its last
+  paragraph, separated by a blank line, and document this. Callers are responsible for passing a name and an email
+  address that fit Git's single-line `name <email>` format.
 * **Schema**: If `schema` of a commit draft is set, `createCommit()` must write it to the schema file in the same
   commit as the entry drafts, so that schema and entries can be changed together, e.g. to rename a field.
 * **Errors**: Adapters should throw a `GitAdapterError` with one of the predefined `ErrorCode` values, in particular:

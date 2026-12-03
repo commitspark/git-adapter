@@ -27,8 +27,9 @@ export interface CommitDraft {
    * Optional person who made the change, e.g. a user of an editing application who has no access to the repository
    * at the Git provider. Adapters must record this person as author of the commit, while the identity the adapter
    * commits with stays the committer. Adapters whose commit API cannot set the author, or that do not set it for a
-   * documented reason, must instead append a `Co-authored-by` trailer for this person to the body, using
-   * `appendCoAuthorTrailer()`. Adapters must reject an invalid author, using `validateCommitAuthor()`. If not set, the
+   * documented reason, must instead append the trailer `Co-authored-by: <name> <<email>>` to the body as its last
+   * paragraph, separated by a blank line. Callers must pass a name and an email address that fit Git's single-line
+   * `name <email>` format, i.e. that are not empty and contain neither `<`, `>` nor line breaks. If not set, the
    * identity the adapter commits with is the author.
    */
   author?: CommitAuthor
