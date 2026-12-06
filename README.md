@@ -57,6 +57,9 @@ The following conventions should be applied in adapter implementations:
       nor line breaks; adapters are not required to validate them.
 * **Schema**: If `schema` of a commit draft is set, `createCommit()` must write it to the schema file in the same
   commit as the entry drafts, so that schema and entries can be changed together, e.g. to rename a field.
+* **Dependency**: Adapters should declare `@commitspark/git-adapter` as peer dependency, so that a project installs only
+  one copy, shared with the Commitspark GraphQL API, and incompatible versions fail at installation instead of at
+  runtime.
 * **Errors**: Adapters should throw a `GitAdapterError` with one of the predefined `ErrorCode` values, in particular:
     * `NOT_FOUND`: Unknown ref or commit.
     * `BAD_REQUEST`: Invalid argument, e.g. an invalid entry ID.
